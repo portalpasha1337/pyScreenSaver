@@ -36,7 +36,7 @@ def tryToGrabAnImage(name, path, attempts=8, timeToSleep=0.5) -> bool | None:
     print()
 def parsePath(path, picturesPath) -> str:
     if path == "":
-        path = picturesPath
+        path = str(picturesPath)
 
     if path[-1] == "/":
         path = path[:-1]
