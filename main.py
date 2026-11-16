@@ -22,7 +22,7 @@ def waitForMousePress() -> None:
         with pymouse.Listener(on_click=on_click) as listener:
             listener.join()
         break
-def tryToGrabAnImage(name, path, attempts=8, timeToSleep=0.5) -> True | None:
+def tryToGrabAnImage(name, path, attempts=8, timeToSleep=0.5) -> bool | None:
     for i in range(attempts):
         image = ImageGrab.grabclipboard()
         if isinstance(image, Image.Image):
