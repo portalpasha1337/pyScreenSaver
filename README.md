@@ -2,8 +2,8 @@
 
 ## What is this?
 
-It's a little Python script that allows you to screenshot and forget naming file after it. <br>
-I wrote it down to facilitate screenshotting my math tasks where are like 12-17 pictures and each time I had to go to that picture, click "Save it", name it something like "math1_L1-1.png" and close the window.
+It's a little Python script and now even a Qt window application that allows you to screenshot and forget naming file after it. <br>
+I made it to facilitate screenshotting my math answers where are like 12-17 pictures and each time I had to go to that picture, click "Save it", name it something like "math1_L1-1.png" and then close the window.
 
 ## Download
 
@@ -17,9 +17,9 @@ Windows: .\.venv\Scripts\activate
 ```
 
 ### Compile:
-1. Make sure you have done Download's code section
+1. Make sure you have done **Download**'s code section
 2. Run `pip install -r requirements.txt` to download all dependencies
-2. Run `pyinstaller --onefile --windowed --name "pysaver" --icon=pysaver-img.ico qt.p`. <br>
+2. Run `pyinstaller --onefile --windowed --name "pysaver" --icon=pysaver-img.ico qt.py`. <br>
 That will compile the window application to the `dist/pysaver.exe` file.
 3. Done!
 
@@ -41,7 +41,7 @@ That will compile the window application to the `dist/pysaver.exe` file.
 5. Now and so on you can press `Ctrl+Shift+S` and select desired region. Photo will be saved automatically at the given path.
 6. Press `Ctrl+C` or close the window to stop the capture.
 
-##### How it works:
+##### How it works in CLI:
 1. App is waiting for `Ctrl+Shift+S` + `left click (release)` combination.
 2. Waits some time to prevent capturing prevoius image.
 3. Grabs an image from the clipboard
