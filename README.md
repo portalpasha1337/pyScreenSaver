@@ -5,13 +5,6 @@
 It's a little Python script that allows you to screenshot and forget naming file after it. <br>
 I wrote it down to facilitate screenshotting my math tasks where are like 12-17 pictures and each time I had to go to that picture, click "Save it", name it something like "math1_L1-1.png" and close the window.
 
-### How it works:
-1. App is waiting for `Ctrl+Shift+S` + `left click (release)` combination.
-2. Waits some time to prevent capturing prevoius image.
-3. Grabs an image from the clipboard
-4. Saves it on a given path
-5. Repeats whole process again
-
 ## Download
 
 ```
@@ -21,12 +14,22 @@ python3 -m venv .venv
 
 Linux: source .venv/Scripts/activate 
 Windows: .\.venv\Scripts\activate
-
-pip install -r requirements.txt
 ```
+
+### Compile:
+1. Make sure you have done Download's code section
+2. Run `pip install -r requirements.txt` to download all dependencies
+2. Run `pyinstaller --onefile --windowed --name "pysaver" qt.py`. <br>
+That will compile the window application to the `dist/pysaver.exe` file.
+3. Done!
 
 ## Starting up
 
+### Window appliction
+- Start `pysaver.exe` file from `dist/pysaver.exe`.
+
+### CLI
+1. Download cli dependencies: `pip install -r requirements-cli.txt`
 1. Enter to your enviroment on **Linux**: <br>
     `source .venv/Scripts/activate` <br>
    On **Windows**: <br>
@@ -38,6 +41,13 @@ pip install -r requirements.txt
 5. Now and so on you can press `Ctrl+Shift+S` and select desired region. Photo will be saved automatically at the given path.
 6. Press `Ctrl+C` or close the window to stop the capture.
 
+##### How it works:
+1. App is waiting for `Ctrl+Shift+S` + `left click (release)` combination.
+2. Waits some time to prevent capturing prevoius image.
+3. Grabs an image from the clipboard
+4. Saves it on a given path
+5. Repeats whole process again
+
 
 ## Contribution
 If you want to develop this little script write me a message at admin@pashahome.ru. Right now new GitLab accounts are forbidden to create here.
@@ -45,5 +55,5 @@ If you want to develop this little script write me a message at admin@pashahome.
 
 ## In future:
 1. Add listening some combination to exit the program. Right now you need to `Ctrl+C` or close current windows to exit.
-2. Add photo denying
-3. Umm, maybe some UI...
+2. ~~Add photo denying~~ (in ui)
+3. ~~Umm, maybe some UI...~~
