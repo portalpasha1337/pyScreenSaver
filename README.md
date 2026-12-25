@@ -19,7 +19,7 @@ Windows: .\.venv\Scripts\activate
 ### Compile:
 1. Make sure you have done Download's code section
 2. Run `pip install -r requirements.txt` to download all dependencies
-2. Run `pyinstaller --onefile --windowed --name "pysaver" qt.py`. <br>
+2. Run `pyinstaller --onefile --windowed --name "pysaver" --icon=pysaver-img.ico qt.p`. <br>
 That will compile the window application to the `dist/pysaver.exe` file.
 3. Done!
 
