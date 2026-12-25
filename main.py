@@ -6,7 +6,6 @@ from pynput import mouse as pymouse
 from datetime import date
 from pathlib import Path
 
-def returnTrue() -> True: return True
 def waitForKeyPress(key) -> None:
     while True:
         sleep(0.01)
