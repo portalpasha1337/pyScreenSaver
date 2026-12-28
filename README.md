@@ -5,15 +5,13 @@
 It's a little Python script and now even a Qt window application that allows you to screenshot and forget naming file after it. <br>
 I made it to facilitate screenshotting my math answers where are like 12-17 pictures and each time I had to go to that picture, click "Save it", name it something like "math1_L1-1.png" and then close the window.
 
+![UI image](https://pashahome.ru/pyScreenSaver-ui.png)
+
 ## Download
-
 ```
-git clone https:///gitlab.pashahome.ru/portalpasha1337/pyscreensaver.git
-cd pyscreensaver
-python3 -m venv .venv
-
-Linux: source .venv/Scripts/activate 
-Windows: .\.venv\Scripts\activate
+git clone https:///gitlab.pashahome.ru/portalpasha1337/pyScreenSaver.git
+- or just download the archive and unpack it
+cd pyScreenSaver-main
 ```
 
 ### Compile:
@@ -29,17 +27,18 @@ That will compile the window application to the `dist/pysaver.exe` file.
 - Start `pysaver.exe` file from `dist/pysaver.exe`.
 
 ### CLI
-1. Download cli dependencies: `pip install -r requirements-cli.txt`
-1. Enter to your enviroment on **Linux**: <br>
+1. Create the python enviroment: `python3 -m venv .venv`
+2. Enter to your enviroment on **Linux**: <br>
     `source .venv/Scripts/activate` <br>
-   On **Windows**: <br>
+   or on **Windows**: <br>
     `.\.venv\Scripts\activate`
-2. Run main file with: <br>
+3. Download cli dependencies: `pip install -r requirements-cli.txt`
+4. Run main file with: <br>
     `python main.py`
-3. Enter your project name.
-4. Enter your path or leave it as your Pictures folder.
-5. Now and so on you can press `Ctrl+Shift+S` and select desired region. Photo will be saved automatically at the given path.
-6. Press `Ctrl+C` or close the window to stop the capture.
+5. Enter your project name.
+6. Enter your path or leave it as your Pictures folder.
+7. Now and so on you can press `Ctrl+Shift+S` and select desired photo region. Photo will be saved automatically at the given path.
+8. Press `Ctrl+C` or close the window to stop the capture.
 
 ##### How it works in CLI:
 1. App is waiting for `Ctrl+Shift+S` + `left click (release)` combination.
@@ -50,7 +49,7 @@ That will compile the window application to the `dist/pysaver.exe` file.
 
 
 ## Contribution
-If you want to develop this little script write me a message at admin@pashahome.ru. Right now new GitLab accounts are forbidden to create here.
+If you want to develop this little script then you can either go to the same repository on [GitHub](https://github.com/portalpasha1337/pyScreenSaver) or write me a message at admin@pashahome.ru because right now new GitLab accounts are forbidden to create here.
 
 
 ## In future:
