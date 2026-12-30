@@ -1,4 +1,5 @@
 from PyQt6.QtCore import QSize, QThread, pyqtSignal
+from PyQt6.QtGui import QIcon
 from PyQt6.QtWidgets import (
     QApplication, QMainWindow, QPushButton, 
     QLabel, QLineEdit, QVBoxLayout, 
@@ -63,16 +64,19 @@ def waitForMousePress() -> None:
 
 
 class MainWindow(QMainWindow):
-    def __init__(self):
-        super().__init__()
+    def setMainParams(self):
         self.worker = None
-
         self.checkboxSaveToProjectFolderIsChecked = True
 
         self.setWindowTitle("Retrieve screen and save it automatically")
         self.setMinimumSize(QSize(500, 500)) # размеры окна
+        self.setWindowIcon(QIcon("pysaver-img.ico"))
 
+    def __init__(self):
+        super().__init__()
+        self.setMainParams()
 
+        # UI
         self.labelName = QLabel("Enter the name of the project:")
         self.inputName = QLineEdit()
 
