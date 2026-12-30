@@ -10,11 +10,11 @@ I made it to facilitate screenshotting my math answers where are like 12-17 pict
 ## Download
 ```
 git clone https:///gitlab.pashahome.ru/portalpasha1337/pyScreenSaver.git
-- or just download the archive and unpack it
+-> or just download the archive and unpack it
 cd pyScreenSaver-main
 ```
 
-### Compile:
+### Build UI:
 1. Make sure you have done **Download**'s code section
 2. Run `pip install -r requirements.txt` to download all dependencies
 2. Run `pyinstaller --onefile --windowed --name "pysaver" --icon=pysaver-img.ico qt.py`. <br>
@@ -23,7 +23,7 @@ That will compile the window application to the `dist/pysaver.exe` file.
 
 ## Starting up
 
-### Window appliction
+### UI appliction
 - Start `pysaver.exe` file from `dist/pysaver.exe`.
 
 ### CLI
@@ -55,4 +55,12 @@ If you want to develop this little script then you can either go to the same rep
 ## In future:
 1. Add listening some combination to exit the program. Right now you need to `Ctrl+C` or close current windows to exit.
 2. ~~Add photo denying~~ (in ui)
-3. ~~Umm, maybe some UI...~~
+3. ~~Umm, maybe some UI...~~ (commit #ede490)
+4. ~~Allow to open file explorer when program isn't started~~ (commit #e5de4c)
+5. ~~Add icon for a window itself~~ (commit #809049)
+6. Warn if file already exists + add ignore flag
+7. Do not start console when clicking Preview last photo in .exe file
+8. Allow to open last photo when program isn't started
+9. Make key combination customisible
+10. Dark theme
+11. Allow redefining iterator (to allow to start naming files, for example, from number 9 instead of 1)
