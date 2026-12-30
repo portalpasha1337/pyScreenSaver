@@ -1,5 +1,5 @@
 .venv
-dreams.txt
+dreams.*
 test*
 build/
 __pycache__/

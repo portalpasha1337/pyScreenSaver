@@ -33,11 +33,11 @@ def getPath() -> Path | None:
         if path.is_dir():
             return path
     return False
-def parseProjectName(projectName) -> str:
+def parseProjectName(projectName: str) -> str:
     if projectName == "":
         projectName = f"{date.today()}-untitled"
     return projectName
-def parsePath(path, calculatedPath) -> str:
+def parsePath(path: str, calculatedPath: str) -> str:
     if path == "":
         path = str(calculatedPath)
 
@@ -45,7 +45,7 @@ def parsePath(path, calculatedPath) -> str:
         path = path[:-1]
 
     return path
-def waitForKeyPress(key) -> None:
+def waitForKeyPress(key: list | str) -> None: # array = list
     while True:
         sleep(0.01)
         if keyboard.is_pressed(key):
@@ -60,8 +60,31 @@ def waitForMousePress() -> None:
         with pymouse.Listener(on_click=on_click) as listener:
             listener.join()
         break
+def revealFolder(path: str) -> str | None:
+    # Check if the folder exists
+    if not os.path.isdir(path):
+        return f"Folder not found: '{path}' is not a valid directory."
+    try:
+        # Determine the OS and run the corresponding command
+        if sys.platform == "win32":
+            # Windows: Use 'explorer' command
+            os.startfile(path)
+        elif sys.platform.startswith("linux"):
+            # Linux: Use 'xdg-open' (works for any desktop environment)
+            subprocess.run(["xdg-open", path], check=True)
+        elif sys.platform == "darwin":
+            # macOS: Use 'open' command
+            subprocess.run(["open", path], check=True)
+        else:
+            writeToLog(f"Unsupported OS: {sys.platform}")
+    except subprocess.CalledProcessError as e:
+        return f"Failed to open folder: {e.output}"
+def correctPath(data: dict) -> str:
+    path = parsePath(data["inputPath"], data["calculatedPath"]) # нужен self для открытия папки
 
-
+    if data["doSaveToProjectFolder"]:
+        path = path + "/" + data["projectName"]
+        return path
 
 class MainWindow(QMainWindow):
     def setMainParams(self):
@@ -129,21 +152,21 @@ class MainWindow(QMainWindow):
         self.buttonReveal = QPushButton("Reveal folder in File Explorer")
         self.buttonReveal.clicked.connect(self.__buttonRevealFolder)
     def composeObjectsIntoLayout(self):
-        layout = QVBoxLayout()
-        layout.addWidget(self.labelName, 0)
-        layout.addWidget(self.inputName, 0)
-        layout.addWidget(self.labelPath, 0)
-        layout.addLayout(self.path_layout, 0)
-        layout.addWidget(self.checkboxSaveToProjectFolder, 0)
-        layout.addWidget(self.plainTextEditLogs, 1)  
-        layout.addLayout(self.buttons, 0)
-        layout.addWidget(self.buttonReveal, 0)
+        self.layout = QVBoxLayout()
+        self.layout.addWidget(self.labelName, 0)
+        self.layout.addWidget(self.inputName, 0)
+        self.layout.addWidget(self.labelPath, 0)
+        self.layout.addLayout(self.path_layout, 0)
+        self.layout.addWidget(self.checkboxSaveToProjectFolder, 0)
+        self.layout.addWidget(self.plainTextEditLogs, 1)  
+        self.layout.addLayout(self.buttons, 0)
+        self.layout.addWidget(self.buttonReveal, 0)
     #def addUI(self):
     def __init__(self):
         super().__init__()
         self.setMainParams()
 
-        #### UI
+        ## UI
         self.addUIName()
         self.addUIPath()
         self.addUISavePhotosToSubfolderCheckbox()
@@ -157,15 +180,14 @@ class MainWindow(QMainWindow):
 
         self.composeObjectsIntoLayout()
 
-        container = QWidget() # контейнер элементов
+        container = QWidget() # elements container
         container.setLayout(self.layout)
 
-        # Устанавливаем центральный виджет Window.
+        # Central widget as Window.
         self.setCentralWidget(container)
 
     def writeToLog(self, message):
         self.plainTextEditLogs.appendPlainText(message)
-
     def chooseDirectory(self):
         start_dir = self.inputPath.text().strip() or ""  # Если уже есть путь, открыть с него
         directory = QFileDialog.getExistingDirectory(
@@ -176,7 +198,6 @@ class MainWindow(QMainWindow):
         )
         if directory:  # Пользователь не нажал "Отмена"
             self.inputPath.setText(directory)
-
     def checkboxSaveToProjectFolderClicked(self, checked):
         if not checked: # do not save to different folder inside the path
             self.checkboxSaveToProjectFolderIsChecked = False
@@ -184,26 +205,26 @@ class MainWindow(QMainWindow):
         else:
             self.checkboxSaveToProjectFolderIsChecked = True
             self.checkboxSaveToProjectFolder.setText("Photos will be saved to the subfolder inside the path.") # todo мб в переменную вынести
-
     def checkIfWorkerIsSet(self):
         if self.worker is None:
             self.writeToLog("Need to start the program.")
             return True
-
-    def __startRegistering(self):
-        self.buttonStart.setChecked(True)
-
-        # Собираем данные с UI
+    def getAllDataFromUI(self):
+        # Grabbing data from UI
         projectName = self.inputName.text()
         inputPath = self.inputPath.text()
         calculatedPath = self.path
         doSaveToProjectFolder = self.checkboxSaveToProjectFolder.isChecked()
-        data = {
+        return {
             "projectName": projectName,
             "inputPath": inputPath,
             "calculatedPath": calculatedPath,
             "doSaveToProjectFolder": doSaveToProjectFolder
         }
+    def __startRegistering(self):
+        self.buttonStart.setChecked(True)
+
+        data = self.getAllDataFromUI()
 
         # Передаём управление внешней функции
         self.worker = Worker(data)
@@ -226,8 +247,12 @@ class MainWindow(QMainWindow):
         self.worker = None
 
     def __buttonRevealFolder(self):
-        if self.checkIfWorkerIsSet(): return
-        self.worker.buttonRevealFolder()
+        data = self.getAllDataFromUI()
+        path = correctPath(data)
+
+        answer = revealFolder(path)
+        if answer:
+            self.writeToLog(answer)
 
 class Worker(QThread):
     log = pyqtSignal(str)
@@ -257,21 +282,20 @@ class Worker(QThread):
                 sleep(timeToSleep)
                 continue
 
+    def checkIfFolderAlreadyExists(self):
+        if not os.path.exists(self.path):
+            self.log.emit(f"Creating folders in the path: {self.path}")
+            os.makedirs(self.path, exist_ok=True)
     def startRegistering(self) -> None:
         data = self.data # dictionary
 
-        projectName = parseProjectName(data["projectName"])
-        self.path = parsePath(data["inputPath"], data["calculatedPath"]) # нужен self для открытия папки
-
-        if data["doSaveToProjectFolder"]: # todo: мб в функцию
-            self.path = self.path + "/" + projectName
-            if not os.path.exists(self.path):
-                self.log.emit(f"Creating folders in the path: {self.path}")
-                os.makedirs(self.path, exist_ok=True)
-
+        projectName = parseProjectName(data["projectName"]) 
+        self.path = correctPath(data) # todo: make this more readable
+        self.checkIfFolderAlreadyExists()
+        
+        
         self.log.emit(f"First photo will be named as {projectName}-1.png") # math4-1.png
-
-        self.running = True # для возможности остановки
+        self.running = True # for the ability to stop
 
         counter = 0
         self.log.emit("- Press Win+Shift+S to start!")
@@ -316,28 +340,6 @@ class Worker(QThread):
     def stopRegistering(self):
         self.running = False
         self.log.emit("<<<< Stopped. <<<<")
-
-    def buttonRevealFolder(self):
-        # Check if the folder exists
-        path = self.path
-        if not os.path.isdir(path):
-            self.log.emit(f"Folder not found: '{path}' is not a valid directory.")
-
-        try:
-            # Determine the OS and run the corresponding command
-            if sys.platform == "win32":
-                # Windows: Use 'explorer' command
-                os.startfile(path)
-            elif sys.platform.startswith("linux"):
-                # Linux: Use 'xdg-open' (works for any desktop environment)
-                subprocess.run(["xdg-open", path], check=True)
-            elif sys.platform == "darwin":
-                # macOS: Use 'open' command
-                subprocess.run(["open", path], check=True)
-            else:
-                writeToLog(f"Unsupported OS: {sys.platform}")
-        except subprocess.CalledProcessError as e:
-            self.log.emit(f"Failed to open folder: {e.output}")
 
 
 
