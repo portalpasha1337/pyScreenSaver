@@ -85,6 +85,17 @@ def correctPath(data: dict) -> str:
     if data["doSaveToProjectFolder"]:
         path = path + "/" + data["projectName"]
         return path
+# Function to display the icon. 
+# Because --onefile in compiler makes only 1 file there is not place for icon ->
+# it needs temp place to exist. This makes another parameter in the compiler: --add-data "pysaver-img.ico;."
+# Then it's places into temporary space called _MEIPASS. Function below determines whether program is run as python.exe script or an .exe file.
+# If .exe -> redefine path to the temporary space "sys._MEIPASS"
+def resourcePathForIcon(relative_path): 
+    if hasattr(sys, '_MEIPASS'):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
 
 class MainWindow(QMainWindow):
     def setMainParams(self):
@@ -93,7 +104,7 @@ class MainWindow(QMainWindow):
 
         self.setWindowTitle("Retrieve screen and save it automatically")
         self.setMinimumSize(QSize(500, 500)) # размеры окна
-        self.setWindowIcon(QIcon("pysaver-img.ico"))
+        self.setWindowIcon(QIcon(resourcePathForIcon("pysaver-img.ico")))
     def addUIName(self):
         self.labelName = QLabel("Enter the name of the project:")
         self.inputName = QLineEdit()

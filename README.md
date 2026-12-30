@@ -14,10 +14,10 @@ git clone https:///gitlab.pashahome.ru/portalpasha1337/pyScreenSaver.git
 cd pyScreenSaver-main
 ```
 
-### Build UI:
+### Build UI (for Windows):
 1. Make sure you have done **Download**'s code section
 2. Run `pip install -r requirements.txt` to download all dependencies
-2. Run `pyinstaller --onefile --windowed --name "pysaver" --icon=pysaver-img.ico qt.py`. <br>
+2. Run `pyinstaller --onefile --windowed --name "pysaver" --icon=pysaver-img.ico --add-data "pysaver-img.ico;." qt.py`. <br>
 That will compile the window application to the `dist/pysaver.exe` file.
 3. Done!
 
