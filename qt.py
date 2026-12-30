@@ -71,18 +71,12 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Retrieve screen and save it automatically")
         self.setMinimumSize(QSize(500, 500)) # размеры окна
         self.setWindowIcon(QIcon("pysaver-img.ico"))
-
-    def __init__(self):
-        super().__init__()
-        self.setMainParams()
-
-        # UI
+    def addUIName(self):
         self.labelName = QLabel("Enter the name of the project:")
         self.inputName = QLineEdit()
-
-        ##### todo
+    def addUIPath(self):
         self.labelPath = QLabel("Enter desired path to hold project's pictures:")
-
+        
         self.path_layout = QHBoxLayout() # для объединения с кнопкой Обзор...
         self.inputPath = QLineEdit() 
         brouseButton = QPushButton("Обзор…")
@@ -94,58 +88,47 @@ class MainWindow(QMainWindow):
         self.path = str(getPath())
         if self.path is not False:
             self.inputPath.setPlaceholderText(str(self.path))
-        #####
-
+    def addUISavePhotosToSubfolderCheckbox(self):
         self.checkboxSaveToProjectFolder = QCheckBox("Save photos to the subfolder inside the path")
         self.checkboxSaveToProjectFolder.click()
         self.checkboxSaveToProjectFolder.clicked.connect(self.checkboxSaveToProjectFolderClicked)
-
-
-
-        
+    def addUILogs(self):
         self.plainTextEditLogs = QPlainTextEdit()
         self.plainTextEditLogs.setReadOnly(True)
-
-
-
-        ### Control buttons 
+    def add4UIControlButtons(self):
         self.buttons = QGridLayout()
         self.buttons.setSpacing(6)
 
-        # todo: в отдельную функцию
-        # Up Left
+        # Up Left ←↑
         self.buttonUndo = QPushButton("Undo last photo")
         self.buttonUndo.clicked.connect(self.__undoLastPhoto)
 
-        # Down Left
+        # Down Left ←↓
         self.buttonStart = QPushButton("Start!")
         self.buttonStart.setCheckable(True)
         self.buttonStart.clicked.connect(self.__startRegistering)
 
-        # Up Right
+        # Up Right ↑→
         self.buttonPreview = QPushButton("Preview last photo")
         self.buttonPreview.clicked.connect(self.__previewLastPhoto)
 
-        # Down Right
+        # Down Right ↓→
         self.buttonStop = QPushButton("Stop")
         self.buttonStop.clicked.connect(self.__stopRegistering)
 
         # todo: в for loop
-        self.buttonUndo.setFixedHeight(40)
-        self.buttonStart.setFixedHeight(40)
-        self.buttonPreview.setFixedHeight(40)
-        self.buttonStop.setFixedHeight(40)
+        for button in [self.buttonUndo, self.buttonStart, self.buttonPreview, self.buttonStop]:
+            button.setFixedHeight(40)
 
         self.buttons.addWidget(self.buttonUndo, 0, 0)
         self.buttons.addWidget(self.buttonStart, 1, 0)
         self.buttons.addWidget(self.buttonPreview, 0, 1)
         self.buttons.addWidget(self.buttonStop, 1, 1)
-
-        # Down Center
+    def addUIRevealFolderInFileExplorer(self):
+        # At the bottom ↓
         self.buttonReveal = QPushButton("Reveal folder in File Explorer")
         self.buttonReveal.clicked.connect(self.__buttonRevealFolder)
-
-        
+    def composeObjectsIntoLayout(self):
         layout = QVBoxLayout()
         layout.addWidget(self.labelName, 0)
         layout.addWidget(self.inputName, 0)
@@ -155,9 +138,27 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.plainTextEditLogs, 1)  
         layout.addLayout(self.buttons, 0)
         layout.addWidget(self.buttonReveal, 0)
+    #def addUI(self):
+    def __init__(self):
+        super().__init__()
+        self.setMainParams()
+
+        #### UI
+        self.addUIName()
+        self.addUIPath()
+        self.addUISavePhotosToSubfolderCheckbox()
+        self.addUILogs()
+
+        #### Control buttons 
+        self.add4UIControlButtons()
+
+        #### Open folder in file explorer
+        self.addUIRevealFolderInFileExplorer()
+
+        self.composeObjectsIntoLayout()
 
         container = QWidget() # контейнер элементов
-        container.setLayout(layout)
+        container.setLayout(self.layout)
 
         # Устанавливаем центральный виджет Window.
         self.setCentralWidget(container)
